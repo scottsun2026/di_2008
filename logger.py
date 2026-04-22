@@ -3,7 +3,7 @@ import time
 import csv
 
 PORT = "/dev/cu.usbmodem21401"
-OUTFILE = "di2008_log.csv"
+OUTFILE = f"di2008_log_{time.strftime('%Y%m%d_%H%M%S')}.csv"
 
 with serial.Serial(PORT, timeout=1) as ser, open(OUTFILE, "w", newline="") as f:
     writer = csv.writer(f)
@@ -25,8 +25,8 @@ with serial.Serial(PORT, timeout=1) as ser, open(OUTFILE, "w", newline="") as f:
     ser.reset_input_buffer()
     send("start", 0.2)
 
-    print("Logging for 10 seconds...")
-    t_end = time.time() + 10
+    print("Logging for 5 seconds...")
+    t_end = time.time() + 5
     while time.time() < t_end:
         line = ser.readline().decode("utf-8", errors="replace").strip()
         if not line:
